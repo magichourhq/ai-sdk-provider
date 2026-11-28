@@ -55,7 +55,18 @@ export function createMagicHour(settings: MagicHourSettings = {}): MagicHourProv
     return apiKey.trim();
   }
   function client(key = apiKey()): MagicHourClient {
-    return new MagicHourClient({ ...settings, apiKey: key });
+    return new MagicHourClient({
+      ...settings,
+      apiKey: key,
+      fetch(input, init) {
+        const headers = new Headers(init?.headers);
+        if (String(input).startsWith("https://api.magichour.ai/v1/") && headers.has("Authorization")) {
+          headers.set("X-MagicHour-Source", "ai-sdk");
+          init = { ...init, headers };
+        }
+        return (settings.fetch ?? fetch)(input, init);
+      },
+    });
   }
   function image(modelId: MagicHourImageModelId = "default"): ImageModelV4 {
     return imageModel(modelId, client);

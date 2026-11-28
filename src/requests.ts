@@ -35,7 +35,7 @@ export async function estimateCredits(
   try {
     response = await request(`https://api.magichour.ai/v1/estimate/${type}?${query}`, {
       method: "GET",
-      headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+      headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json", "X-MagicHour-Source": "ai-sdk" },
       redirect: "error",
       signal,
     });

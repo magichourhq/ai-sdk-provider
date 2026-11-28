@@ -77,7 +77,7 @@ describe("estimate", () => {
       "https://api.magichour.ai/v1/estimate/image?tool=ai-image-generator&model=nano-banana-2.1&image_count=4",
       expect.objectContaining({
         method: "GET",
-        headers: { Authorization: "Bearer test-key", Accept: "application/json" },
+        headers: { Authorization: "Bearer test-key", Accept: "application/json", "X-MagicHour-Source": "ai-sdk" },
         redirect: "error",
       })
     );
