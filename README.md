@@ -12,9 +12,10 @@ Requires AI SDK 7 and Node.js 22 or newer.
 
 ## Usage
 
-Set `MAGIC_HOUR_API_KEY`, then:
+Create an [API key](https://docs.magichour.ai/get-started/quick-start) and set `MAGIC_HOUR_API_KEY` in your terminal. Save this as `generate.mjs`.
 
 ```ts
+import { writeFile } from "node:fs/promises";
 import { experimental_generateVideo as generateVideo, generateImage } from "ai";
 import { magichour } from "@magichourhq/ai-sdk-provider";
 
@@ -27,8 +28,13 @@ const { image } = await generateImage({
 const { video } = await generateVideo({
   model: magichour.video("ltx-2.5"),
   prompt: { image: image.uint8Array, text: "A slow camera push toward the mug" },
+  providerOptions: { magichour: { resolution: "480p" } },
 });
+
+await writeFile("magic-hour-video.mp4", video.uint8Array);
 ```
+
+Run `node generate.mjs` and open `magic-hour-video.mp4`. The example uses `480p` for the Free plan. The image and video both use credits. See the [setup and recovery guide](https://docs.magichour.ai/integration/vercel-ai-sdk) for details.
 
 For text-to-video, pass a string prompt. An input image can be bytes, base64 or an HTTPS URL.
 
