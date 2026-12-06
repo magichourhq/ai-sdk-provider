@@ -12,7 +12,7 @@ Status: source candidate, not submitted, deployed or published. Existing provide
 
 **Tags:** magic-hour, product-video, image-to-video, ecommerce, product-demo, landing-page, ai-sdk, starter
 
-**Preview:** 1920×1080 screenshot of the actual demo studio, including its demo badge. Never present the illustrative fixture as an actual generated result. The source image and preview must be original or have documented rights.
+**Preview:** [Prepared 1920×1080 screenshot](screenshots/gallery.png) of the actual demo studio, including its demo badge. Never present the illustrative fixture as an actual generated result. The source image and preview must be original or have documented rights.
 
 **Visibility after approval:** Everyone on v0.
 
@@ -28,7 +28,7 @@ Status: source candidate, not submitted, deployed or published. Existing provide
 - [ ] Existing owner confirms one private native v0 import/fork and responsive preview.
 - [ ] Live owner test verifies account, quote, approved generation, actual credits, correct product output, stored download, accepted-job interruption and recovery.
 - [ ] Persistent disk survives a host restart and output remains downloadable without the provider URL.
-- [ ] Save the actual 1920×1080 gallery preview and a short recording of the real demo flow.
+- [x] Save the actual 1920×1080 gallery preview. A continuous demo-flow recording is retained with the execution receipts.
 - [ ] Obtain explicit external publication/deployment approval, then publish through the exact menu above.
 - [ ] Record template URL, pinned commit and public visibility. Featured placement is separate.
 
