@@ -35,7 +35,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run && node --test examples/product-demo-studio/server.contract.mjs",
+    "test": "vitest run && node --test examples/product-demo-studio/*.contract.mjs",
     "check": "tsc --noEmit -p tsconfig.test.json",
     "example": "tsx example.ts",
     "prepack": "yarn build"

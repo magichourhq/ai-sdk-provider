@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "start": "node --env-file-if-exists=.env server.mjs", "test": "node --test server.contract.mjs" },
+  "scripts": { "start": "node --env-file-if-exists=.env server.mjs", "test": "node --test *.contract.mjs" },
   "dependencies": { "@magichourhq/ai-sdk-provider": "0.5.1", "ai": "7.0.179" }
 }

@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let image, quote, signature, job, timer, mode = 'demo', objectURL;
+let image, quote, signature, job, timer, mode = 'demo', objectURL, sourceVersion = 0;
 const api = async (path, body) => {
   const response = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   const data = await response.json();
@@ -31,6 +31,7 @@ function show(current) {
 }
 async function refresh(id) { try { show(await api(`/api/jobs/${id}`)); } catch (error) { status(`${error.message} Your receipt is preserved. Open it again to resume checking.`); } }
 $('image').addEventListener('change', async () => {
+  const version = ++sourceVersion;
   invalidate(); image = undefined;
   if (objectURL) URL.revokeObjectURL(objectURL);
   const file = $('image').files[0];
@@ -39,7 +40,7 @@ $('image').addEventListener('change', async () => {
   objectURL = URL.createObjectURL(file); $('source').src = objectURL; $('source').hidden = false;
   $('uploadLabel').textContent = file.name;
   const reader = new FileReader();
-  reader.onload = () => { image = reader.result; status('Photo ready. Choose a preset and get an estimate.'); };
+  reader.onload = () => { if (version !== sourceVersion) return; image = reader.result; status('Photo ready. Choose a preset and get an estimate.'); };
   reader.readAsDataURL(file);
 });
 document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
