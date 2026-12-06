@@ -138,6 +138,10 @@ Because generations cost credits, the provider submits each request once, waits 
 - **If it's unknown whether a submission went through**, for example after a dropped connection, the error says so and has no `projectId`. Check your account history before submitting again.
 - **Aborting stops waiting.** It doesn't cancel the job on Magic Hour.
 
+## Product demo starter
+
+Try the [Product Demo Studio](examples/product-demo-studio), a responsive photo-to-video example with a free demo, credit approval, asynchronous receipts, recovery and saved MP4 downloads. Live mode uses your own server-side key and an authenticated owner on a persistent Node host.
+
 ## Development
 
 ```sh
