@@ -1,6 +1,6 @@
 {
   "name": "@magichourhq/ai-sdk-provider",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "packageManager": "yarn@4.18.0",
   "description": "Magic Hour image and video provider for the AI SDK",
   "keywords": [
@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "@ai-sdk/provider": "^4.0.31",
-    "@magichourhq/api-types": "0.3.11",
+    "@magichourhq/api-types": "0.3.17",
     "@magichourhq/browser-client": "^0.3.13"
   },
   "devDependencies": {
