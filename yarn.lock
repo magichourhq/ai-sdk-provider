@@ -331,7 +331,7 @@ __metadata:
   resolution: "@magichourhq/ai-sdk-provider@workspace:."
   dependencies:
     "@ai-sdk/provider": "npm:^4.0.31"
-    "@magichourhq/api-types": "npm:0.3.11"
+    "@magichourhq/api-types": "npm:0.3.17"
     "@magichourhq/browser-client": "npm:^0.3.13"
     "@types/node": "npm:^24.0.0"
     "@vitest/coverage-v8": "npm:^5.1.0"
@@ -350,6 +350,13 @@ __metadata:
   version: 0.3.11
   resolution: "@magichourhq/api-types@npm:0.3.11"
   checksum: 10/2bba4723de0727024d7761bd4a3367ea47f75fa40034493c2872fff40f09a9ca3b54ed6d7813892b513c42d79e4f8ffd26ec5f99f903752278d58c599b2aa6a4
+  languageName: node
+  linkType: hard
+
+"@magichourhq/api-types@npm:0.3.17":
+  version: 0.3.17
+  resolution: "@magichourhq/api-types@npm:0.3.17"
+  checksum: 10/8081f18e5708ee6b7d6b50360b16bf5cf920edb2bed41c941a03dc60481298b765a6e193a30ccd8e13b283f2ffebf5c09c2089cb03cc48934778954382719182
   languageName: node
   linkType: hard
 

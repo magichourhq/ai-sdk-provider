@@ -8,7 +8,7 @@ import { MagicHourClient, MagicHourError, httpsURL } from "@magichourhq/browser-
 
 const estimateFields = {
   image: ["tool", "model", "resolution", "image_count", "scale_factor", "mode"],
-  video: ["tool", "end_seconds", "start_seconds", "model", "resolution", "audio", "has_video_reference"],
+  video: ["tool", "end_seconds", "start_seconds", "model", "resolution", "audio", "mode", "has_video_reference"],
   audio: ["tool", "character_count", "duration"],
 } as const;
 
