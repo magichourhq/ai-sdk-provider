@@ -38,14 +38,23 @@ Run `node generate.mjs` and open `magic-hour-video.mp4`. The example uses `480p`
 
 For text-to-video, pass a string prompt. An input image can be bytes, base64 or an HTTPS URL.
 
-To edit images, pass them with the prompt. Up to 10 PNG, JPEG or WebP images:
+To edit a photo you already have, save this as `edit.mjs` next to a photo named `mug.png`. With the same API key set, run `node edit.mjs` from that directory. This uses credits for one edit. You can skip `generate.mjs`.
 
-```ts
+```js
+import { readFile, writeFile } from "node:fs/promises";
+import { generateImage } from "ai";
+import { magichour } from "@magichourhq/ai-sdk-provider";
+
 const { image: edited } = await generateImage({
   model: magichour.image("flux-2-klein"),
-  prompt: { text: "Make the mug matte blue", images: [image.uint8Array] },
+  prompt: { text: "Make the mug matte blue", images: [await readFile("mug.png")] },
+  maxRetries: 0,
 });
+
+await writeFile(`edited.${edited.mediaType.split("/")[1]}`, edited.uint8Array);
 ```
+
+The output filename uses the returned image format, for example `edited.png`. Some models accept up to 10 PNG, JPEG or WebP images with the prompt.
 
 To configure the provider in code, use `createMagicHour`:
 
